@@ -1,0 +1,7 @@
+.git
+.github
+docs
+uploads/*
+!uploads/.htaccess
+config/config.local.php
+*.md

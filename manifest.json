@@ -1,0 +1,21 @@
+{
+  "name": "Allied School Portal",
+  "short_name": "Allied School",
+  "description": "Allied School Portal \u2014 announcements, classes, notes, admissions and fee challans. Developed by Syed Muhammad Tayyab.",
+  "start_url": "./index.php",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1628",
+  "theme_color": "#0a1628",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "education"
+  ]
+}

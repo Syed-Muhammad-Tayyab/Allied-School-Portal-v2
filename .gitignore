@@ -1,0 +1,16 @@
+# Uploaded files are runtime data, not source code
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+
+# Local secrets / machine config
+config/config.local.php
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

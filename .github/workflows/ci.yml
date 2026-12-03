@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  lint-and-smoke-test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -proot"
+          --health-interval=10s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: pdo_mysql
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: PHP syntax check
+        run: find . -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -n1 php -l
+
+      - name: JavaScript syntax check
+        run: node --check shared.js && node --check service-worker.js
+
+      - name: Import database schema
+        run: mysql -h 127.0.0.1 -uroot -proot < database.sql
+
+      - name: Smoke test API
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USER: root
+          DB_PASS: root
+        run: |
+          php -S 127.0.0.1:8000 > /tmp/php.log 2>&1 &
+          sleep 2
+          curl -fs http://127.0.0.1:8000/api/health.php
+          curl -fs http://127.0.0.1:8000/api/get_data.php | grep -q '"success":true'
+          curl -fs -c jar -b jar -H 'Content-Type: application/json' \
+            -d '{"loginType":"admin","username":"admin","password":"admin543"}' \
+            "http://127.0.0.1:8000/api/auth.php?action=login" | grep -q '"success":true'

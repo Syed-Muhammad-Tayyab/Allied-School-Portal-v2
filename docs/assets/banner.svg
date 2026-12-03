@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Allied School Portal — Developed by Syed Muhammad Tayyab">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1628"/>
+      <stop offset="0.55" stop-color="#0f2040"/>
+      <stop offset="1" stop-color="#1a3a6e"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#29ABE2">
+        <animate attributeName="stop-color" values="#29ABE2;#C9A84C;#29ABE2" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#C9A84C">
+        <animate attributeName="stop-color" values="#C9A84C;#29ABE2;#C9A84C" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#29ABE2" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#29ABE2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <circle cx="1040" cy="70" r="160" fill="url(#glow)">
+    <animate attributeName="r" values="140;175;140" dur="7s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="120" cy="300" r="120" fill="url(#glow)" opacity="0.6">
+    <animate attributeName="cy" values="300;270;300" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <g fill="#C9A84C" opacity="0.5">
+    <circle cx="210" cy="60" r="2"><animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="460" cy="40" r="1.6"><animate attributeName="opacity" values="1;0.2;1" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="760" cy="280" r="2"><animate attributeName="opacity" values="0.3;1;0.3" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="1120" cy="250" r="1.8"><animate attributeName="opacity" values="1;0.3;1" dur="3.5s" repeatCount="indefinite"/></circle>
+  </g>
+  <!-- school icon -->
+  <g transform="translate(92 92)">
+    <rect width="136" height="136" rx="28" fill="#0a1628" stroke="#C9A84C" stroke-opacity="0.6" stroke-width="2"/>
+    <polygon points="28,74 68,40 108,74 108,112 28,112" fill="#1a3a6e"/>
+    <rect x="40" y="80" width="14" height="24" fill="#fff"/>
+    <rect x="82" y="80" width="14" height="24" fill="#fff"/>
+    <rect x="60" y="58" width="16" height="12" fill="#fff"/>
+    <path d="M34 110 L102 110" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M68 18 L68 40" stroke="#C9A84C" stroke-width="3"/>
+    <path d="M68 18 L90 25 L68 32 Z" fill="#C9A84C">
+      <animateTransform attributeName="transform" type="skewY" values="0;-6;0" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <text x="270" y="120" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" letter-spacing="5" fill="#C9A84C" font-weight="700">✦ FULL-STACK SCHOOL MANAGEMENT PORTAL</text>
+  <text x="268" y="185" font-family="Georgia, 'Playfair Display', serif" font-size="68" font-weight="900" fill="url(#txt)">Allied School Portal</text>
+  <text x="270" y="228" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#c9d6ea">PHP 8 · MySQL · JavaScript · PWA — admissions, classes, students &amp; fee challans</text>
+  <rect x="270" y="252" width="345" height="38" rx="19" fill="#C9A84C" fill-opacity="0.14" stroke="#C9A84C" stroke-opacity="0.55"/>
+  <text x="290" y="277" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#f5e6b8" font-weight="600">Developed by Syed Muhammad Tayyab</text>
+</svg>

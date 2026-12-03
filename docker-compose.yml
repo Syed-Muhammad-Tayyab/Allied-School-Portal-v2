@@ -1,0 +1,48 @@
+# Allied School Portal — one-command full stack
+#   docker compose up -d   →  http://localhost:8080  (phpMyAdmin: http://localhost:8081)
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: allied_portal
+      MYSQL_USER: allied
+      MYSQL_PASSWORD: allied_secret_change_me
+      MYSQL_ROOT_PASSWORD: root_secret_change_me
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_secret_change_me"]
+      interval: 10s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: allied_portal
+      DB_USER: allied
+      DB_PASS: allied_secret_change_me
+    ports:
+      - "8080:80"
+    volumes:
+      - uploads:/var/www/html/uploads
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    restart: unless-stopped
+    depends_on: [db]
+    environment:
+      PMA_HOST: db
+    ports:
+      - "8081:80"
+
+volumes:
+  db_data:
+  uploads:

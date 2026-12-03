@@ -1,0 +1,30 @@
+# Allied School Portal — line endings (always LF, even on Windows)
+* text=auto eol=lf
+
+*.php  text eol=lf
+*.js   text eol=lf
+*.css  text eol=lf
+*.sql  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.svg  text eol=lf
+*.yml  text eol=lf
+.htaccess text eol=lf
+
+# Binary files — never touch
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.pdf  binary
+*.doc  binary
+*.docx binary
+*.ppt  binary
+*.pptx binary
+*.xls  binary
+*.xlsx binary
+*.zip  binary
+*.rar  binary
+*.7z   binary
